@@ -74,3 +74,17 @@ def test_2dseparations(coord, correctsep, dfunc):
             pytest.xfail('Small angle approximation fails for large angles')
 
     assert fabs(sep - correctsep) < correctness_margin
+
+
+def test_angsep():
+    """
+    Tests that the angular separation object also behaves correctly.
+    """
+    from math import fabs
+
+    from ... import units as u
+    from ..angles import AngularSeparation
+
+    for (lat1, lon1, lat2, lon2), corrsep in zip(coords, correct_seps):
+        angsep = AngularSeparation(lon1, lat1, lon2, lat2, u.deg)
+        assert fabs(angsep.degrees - corrsep) < correctness_margin
